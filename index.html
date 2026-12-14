@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>JEE 2027 • Study Tracker</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2e;--panel2:#17223a;--line:#263552;--text:#eef3ff;--muted:#9aa9c5;--blue:#7aa7ff;--cyan:#61dfd0;--gold:#f5c66b;--green:#5ed6a0;--red:#ff8290}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17284b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#719cff,#5fe0d0);display:grid;place-items:center;color:#071222;font-weight:900;font-size:19px}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:-.7px}.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+.datebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 15px;text-align:right}.datebox strong{display:block}.datebox span{font-size:12px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-bottom:16px}.panel{background:linear-gradient(145deg,rgba(22,33,56,.96),rgba(14,22,40,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 35px #0002}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);font-weight:800}.hero h2{font-size:24px;margin:7px 0}.hero p{color:var(--muted);margin:0}.phase{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{background:#203251;border:1px solid #31496f;border-radius:99px;padding:6px 10px;color:#d9e6ff;font-size:12px}
+.progress-ring{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:150px}.ring{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--cyan) calc(var(--p)*1%),#263550 0);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#111a2e}.ring b{z-index:1;font-size:25px}.ring small{z-index:1;color:var(--muted);font-size:11px;margin-top:-28px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 12px;flex-wrap:wrap}.section-head h2{margin:0;font-size:19px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.routine{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.task{display:flex;gap:13px;align-items:flex-start}.check{width:23px;height:23px;flex:none;accent-color:var(--cyan);margin-top:2px}.task h3{font-size:15px;margin:0 0 3px}.task p{font-size:12px;color:var(--muted);margin:0}.task input:checked + div h3{text-decoration:line-through;color:#8ca0bd}
+.task-top{display:flex;justify-content:space-between;gap:8px}.time{font-size:11px;color:var(--cyan);white-space:nowrap}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:750;cursor:pointer;background:linear-gradient(135deg,#7aa7ff,#61dfd0);color:#071222}.btn.secondary{background:#202e49;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.chart-panel{margin-top:16px}.chart-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:5px;background:#0b1427;padding:4px;border-radius:10px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;cursor:pointer;font-size:12px}.tab.active{background:#2a3d60;color:white}
+.chart{height:190px;display:flex;align-items:end;gap:8px;padding:20px 4px 0;border-bottom:1px solid var(--line);overflow:hidden}.barwrap{height:100%;flex:1;min-width:8px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(100%,28px);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--cyan),#5e8eff);position:relative}.barwrap small{font-size:10px;color:var(--muted)}
+.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.milestone{display:flex;gap:10px;align-items:flex-start}.milestone input{accent-color:var(--gold);width:19px;height:19px;margin-top:2px}.milestone strong{display:block;font-size:14px}.milestone small{color:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin-top:14px}.footer{text-align:center;color:#71809d;font-size:11px;margin-top:28px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.routine,.milestones{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.panel{padding:16px}.datebox{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">J27</div><div><h1>JEE 2027 Study Tracker</h1><p class="sub">Consistency first. One focused day at a time.</p></div></div>
+ <div class="datebox"><strong id="today">Loading date…</strong><span id="clock">Your daily dashboard</span></div>
+</header>
+<section class="hero">
+ <div class="panel"><div class="kicker">Your preparation dashboard</div><h2>Build your JEE Main foundation.</h2><p>Track the four study blocks, submit your daily progress, and keep long-term milestones safe.</p>
+ <div class="phase"><span class="pill">Class 11 → 12 transition</span><span class="pill">Target: JEE Main 2027</span><span class="pill" id="boardStart">Board study starts: —</span></div></div>
+ <div class="panel progress-ring"><div class="ring" id="ring"><b id="percent">0%</b><small>today complete</small></div></div>
+</section>
+<div class="section-head"><div><h2>Today's routine</h2><p>Tick a block when you finish it. Your checks reset for a new calendar day.</p></div><span class="pill" id="dayLabel">Daily plan</span></div>
+<section class="routine" id="routine">
+ <div class="panel task"><input class="check" type="checkbox" data-task="0"><div><div class="task-top"><h3>Block 1 · Morning study</h3><span class="time">5:30–8:30 AM</span></div><p>Concept learning / difficult subject practice.</p></div></div>
+ <div class="panel task"><input class="check" type="checkbox" data-task="1"><div><div class="task-top"><h3>Block 2 · Coaching</h3><span class="time">As scheduled</span></div><p>Attend classes and make short, useful notes.</p></div></div>
+ <div class="panel task"><input class="check" type="checkbox" data-task="2"><div><div class="task-top"><h3>Block 3 · Evening study</h3><span class="time">4:00 / 3:15 PM onward</span></div><p>Board preparation and backlog lecture work.</p></div></div>
+ <div class="panel task"><input class="check" type="checkbox" data-task="3"><div><div class="task-top"><h3>Block 4 · Practice & revision</h3><span class="time">Night</span></div><p>JEE questions, PYQs, error log and quick revision.</p></div></div>
+</section>
+<div class="actions"><button class="btn" id="submit">Submit daily progress</button><button class="btn secondary" id="reset">Clear today's checks</button></div>
+<p class="note" id="status" aria-live="polite">Your progress is saved in this browser on this device.</p>
+<div class="section-head"><div><h2>Consistency overview</h2><p>Submitted daily scores are used to build this chart.</p></div></div>
+<section class="stats">
+ <div class="panel stat"><strong id="streak">0</strong><span>Current streak (days)</span></div>
+ <div class="panel stat"><strong id="daysDone">0</strong><span>Days submitted</span></div>
+ <div class="panel stat"><strong id="average">0%</strong><span>Average completion</span></div>
+</section>
+<section class="panel chart-panel"><div class="chart-top"><div><strong>Consistency curve</strong><p class="sub">Daily completion percentage</p></div><div class="tabs" role="group" aria-label="Chart range"><button class="tab active" data-range="14">14D</button><button class="tab" data-range="30">30D</button><button class="tab" data-range="all">All-time</button></div></div><div class="chart" id="chart"></div></section>
+<div class="section-head"><div><h2>Long-term milestones</h2><p>These checkboxes are permanent and do not reset daily.</p></div></div>
+<section class="milestones">
+ <div class="panel milestone"><input type="checkbox" data-milestone="phase1"><div><strong>Phase 1 · Dec 11 – Jan 31</strong><small>Foundation chapters and core backlog.</small></div></div>
+ <div class="panel milestone"><input type="checkbox" data-milestone="phase2"><div><strong>Phase 2 · Feb 1 – Mar 15</strong><small>State Board Class 11 exam priority.</small></div></div>
+ <div class="panel milestone"><input type="checkbox" data-milestone="phase3"><div><strong>Phase 3 · Mar 16 – Apr 15</strong><small>Finish remaining one-shots and PYQs.</small></div></div>
+</section>
+<p class="note">Privacy: this tracker stores its data locally in your browser using localStorage. It does not send your study data to a server. Clearing browser/site data may erase it, so export or back up your data if needed.</p>
+<footer class="footer">JEE 2027 · Small daily progress compounds.</footer>
+</div>
+<script>
+(() => {
+ const KEY='jee27_tracker_v1';
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ let data={today:todayKey(),checks:[false,false,false,false],history:{},milestones:{},range:'14'};
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')data={...data,...saved};}catch(e){}
+ if(data.today!==todayKey()){data.today=todayKey();data.checks=[false,false,false,false];}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){$('#status').textContent='Storage unavailable. Your changes may not persist.';}};
+ const date=new Date();
+ $('#today').textContent=date.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const tickClock=()=>$('#clock').textContent=new Date().toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+ tickClock();setInterval(tickClock,30000);
+ const day=date.getDay();const start=(day>=1&&day<=4)?'4:00 PM':(day===5||day===6)?'3:15 PM':'Flexible';
+ $('#boardStart').textContent='Board study starts: '+start;
+ $('#dayLabel').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][day];
+ function paintChecks(){
+  $$('[data-task]').forEach(el=>el.checked=!!data.checks[Number(el.dataset.task)]);
+  $$('[data-milestone]').forEach(el=>el.checked=!!data.milestones[el.dataset.milestone]);
+  const done=data.checks.filter(Boolean).length,pct=Math.round(done/4*100);
+  $('#percent').textContent=pct+'%';$('#ring').style.setProperty('--p',pct);
+ }
+ $$('[data-task]').forEach(el=>el.addEventListener('change',()=>{data.checks[Number(el.dataset.task)]=el.checked;save();paintChecks();}));
+ $$('[data-milestone]').forEach(el=>el.addEventListener('change',()=>{data.milestones[el.dataset.milestone]=el.checked;save();}));
+ $('#submit').addEventListener('click',()=>{
+  data.history[data.today]=Math.round(data.checks.filter(Boolean).length/4*100);
+  save();renderStats();$('#status').textContent='Progress submitted for '+data.today+'. You can still update and submit again today.';
+ });
+ $('#reset').addEventListener('click',()=>{data.checks=[false,false,false,false];save();paintChecks();$('#status').textContent="Today's checks have been cleared. Submitted history is unchanged.";});
+ function dates(n){let out=[];for(let i=n-1;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);out.push(d.toISOString().slice(0,10));}return out;}
+ function renderStats(){
+  const entries=Object.entries(data.history).sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#daysDone').textContent=entries.length;
+  $('#average').textContent=entries.length?Math.round(entries.reduce((s,x)=>s+x[1],0)/entries.length)+'%':'0%';
+  let streak=0,d=new Date();
+  while(data.history[d.toISOString().slice(0,10)]!==undefined){streak++;d.setDate(d.getDate()-1);}
+  $('#streak').textContent=streak;
+  const keys=data.range==='all'?dates(Math.max(14,Math.min(120,Math.max(14,Math.ceil((Date.now()-new Date(entries[0]?.[0]||todayKey()).getTime())/86400000)+1)))):dates(Number(data.range));
+  const chart=$('#chart');chart.innerHTML='';
+  keys.forEach(k=>{const v=data.history[k]??0;const wrap=document.createElement('div');wrap.className='barwrap';const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max(v,2)+'%';bar.title=k+': '+v+'%';const label=document.createElement('small');label.textContent=k.slice(8);wrap.append(bar,label);chart.append(wrap);});
+ }
+ $$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));data.range=b.dataset.range;renderStats();}));
+ paintChecks();renderStats();save();
+})();
+</script>
+</body>
+</html>
